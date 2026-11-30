@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Only redirect campaign domains; keep development previews untouched.
+      (function () {
+        var aliases = [
+          "www.crisnardes.com",
+          "crisnardes.com.br",
+          "www.crisnardes.com.br"
+        ];
+        var hostname = window.location.hostname.toLowerCase();
+        if (
+          aliases.indexOf(hostname) !== -1 ||
+          (hostname === "crisnardes.com" && window.location.protocol !== "https:")
+        ) {
+          window.location.replace(
+            "https://crisnardes.com" +
+              window.location.pathname +
+              window.location.search +
+              window.location.hash
+          );
+        }
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <link rel="canonical" href="https://crisnardes.com/" />
+    <title>Cris Nardes - Candidata a Deputada Distrital</title>
+    <meta name="description" content="Cris Nardes — candidata a Deputada Distrital, gestora pública, jornalista e ex-Secretária de Governança do DF. Coragem e governança para transformar o Distrito Federal." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Cris Nardes - Candidata a Deputada Distrital" />
+    <meta property="og:description" content="Cris Nardes — candidata a Deputada Distrital, gestora pública e jornalista. Coragem para transformar o Distrito Federal." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://crisnardes.com/" />
+    <meta property="og:image" content="https://crisnardes.com/opengraph-campanha-2026.jpg" />
+    <meta property="og:image:secure_url" content="https://crisnardes.com/opengraph-campanha-2026.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cris Nardes, candidata a Deputada Distrital, número 10987" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cris Nardes - Candidata a Deputada Distrital" />
+    <meta name="twitter:description" content="Cris Nardes — candidata a Deputada Distrital, gestora pública e jornalista. Coragem para transformar o Distrito Federal." />
+    <meta name="twitter:image" content="https://crisnardes.com/opengraph-campanha-2026.jpg" />
+    <meta name="twitter:image:alt" content="Cris Nardes, candidata a Deputada Distrital, número 10987" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Hero image preloads — matches md: breakpoint (768px) used in Hero.tsx -->
+    <link rel="preload" as="image" href="/hero/hero-novo-desktop-atualizado.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/hero/hero-novo-mobile-base-v2.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/hero/hero-novo-mobile-woman.webp" type="image/webp" media="(max-width: 767px)">
+    <link rel="preload" as="image" href="/hero/hero-novo-mobile-message.png" type="image/png" media="(max-width: 767px)">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

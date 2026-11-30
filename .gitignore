@@ -1,0 +1,27 @@
+# dependências
+node_modules
+
+# build
+dist
+*.tsbuildinfo
+
+# materiais internos da campanha: ficam só no computador de quem os tem.
+# Só os originais das imagens do site entram no repositório.
+materiais-originais/*
+!materiais-originais/originais-em-png/
+
+# variáveis de ambiente locais
+.env
+.env.*
+!.env.example
+
+# logs
+npm-debug.log*
+
+# sistema / editores
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
