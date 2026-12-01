@@ -47,11 +47,30 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- Hero image preloads — matches md: breakpoint (768px) used in Hero.tsx -->
-    <link rel="preload" as="image" href="/hero/hero-novo-desktop-atualizado.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
-    <link rel="preload" as="image" href="/hero/hero-novo-mobile-base-v2.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
-    <link rel="preload" as="image" href="/hero/hero-novo-mobile-woman.webp" type="image/webp" media="(max-width: 767px)">
-    <link rel="preload" as="image" href="/hero/hero-novo-mobile-message.png" type="image/png" media="(max-width: 767px)">
+    <!-- Hero image preloads — home only (other pages never show the hero).
+         768px matches the md: breakpoint used in Hero.tsx. -->
+    <script>
+      (function () {
+        var base = "%BASE_URL%";
+        var path = window.location.pathname;
+        if (path !== base && path + "/" !== base) return;
+        var images = window.matchMedia("(min-width: 768px)").matches
+          ? ["hero/hero-novo-desktop-atualizado.webp"]
+          : [
+              "hero/hero-novo-mobile-base-v2.webp",
+              "hero/hero-novo-mobile-woman.webp",
+              "hero/hero-novo-mobile-message.png"
+            ];
+        images.forEach(function (file, index) {
+          var link = document.createElement("link");
+          link.rel = "preload";
+          link.as = "image";
+          link.href = base + file;
+          if (index === 0) link.fetchPriority = "high";
+          document.head.appendChild(link);
+        });
+      })();
+    </script>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
