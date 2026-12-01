@@ -16,6 +16,8 @@ npm run dev
 
 O site abre em http://localhost:5173/ e recarrega sozinho a cada alteração no código.
 
+As versões travadas no `package-lock.json` são exatamente as que estavam em produção quando o site saiu do Replit (React 19.1.0 etc.). Com elas, o build gera o mesmo CSS e o mesmo JavaScript da versão publicada, fora as mudanças de imagem. Atualize dependências de forma deliberada, testando as telas depois. O aviso `Error when using sourcemap for reporting an error` em `tooltip.tsx` durante o build vem dessa versão do Vite e não afeta o resultado.
+
 ## Comandos
 
 | Comando | O que faz |
