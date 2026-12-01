@@ -27,7 +27,7 @@ As versões travadas no `package-lock.json` são exatamente as que estavam em pr
 | `npm run preview` | Serve o conteúdo de `dist/` para conferir o build |
 | `npm run typecheck` | Checa os tipos TypeScript |
 
-Para usar outra porta: `PORT=3000 npm run dev`.
+Para usar outra porta: `PORT=3000 npm run dev`. Para abrir no celular pela rede local: `npm run dev -- --host`.
 
 ## Estrutura
 
