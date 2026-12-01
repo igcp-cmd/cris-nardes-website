@@ -9,31 +9,38 @@ const stickerAsset = `${import.meta.env.BASE_URL}images/SITE_7_1787867096688.web
 export default function StickerPromo() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  // As figurinhas somam ~11 MB. Só começam a baixar quando a seção está a uma
-  // tela de distância: quem não rola até aqui não paga esse download, e os
-  // arquivos ainda ficam prontos antes do clique (exigência do navigator.share).
+  // As figurinhas somam ~11 MB e precisam estar prontas antes do clique
+  // (exigência do navigator.share). Começam a baixar no primeiro scroll da
+  // página: quem sai sem rolar não paga o download, e quem rola tem todo o
+  // caminho até esta seção para os arquivos chegarem. O observer cobre o caso
+  // em que a seção já aparece sem nenhum scroll.
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+    let observer: IntersectionObserver | undefined;
 
-    const preload = () => void preloadStickerPackFiles().catch(() => undefined);
-
-    if (typeof IntersectionObserver === "undefined") {
-      preload();
-      return;
+    function stopWaiting() {
+      window.removeEventListener("scroll", startPreload);
+      observer?.disconnect();
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        preload();
-      },
-      { rootMargin: "100% 0px" },
-    );
-    observer.observe(section);
+    function startPreload() {
+      stopWaiting();
+      void preloadStickerPackFiles().catch(() => undefined);
+    }
 
-    return () => observer.disconnect();
+    window.addEventListener("scroll", startPreload, { once: true, passive: true });
+
+    const section = sectionRef.current;
+    if (section && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) startPreload();
+        },
+        { rootMargin: "100% 0px" },
+      );
+      observer.observe(section);
+    }
+
+    return stopWaiting;
   }, []);
 
   const handleCollectionAction = (event: MouseEvent<HTMLAnchorElement>) => {
